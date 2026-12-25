@@ -27,7 +27,7 @@ int main() {
     rectangle(img,30,80,150,180,255,0,0);
     triangle(img,220,80,180,180,280,180,0,255,0);
     circle(img,330,200,50,0,0,0);
-    
+
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
 
     while (display(img, 60)) {
@@ -42,7 +42,16 @@ int main() {
             cout << "Clicked at " << pos.x << ", " << pos.y
                 << " after " << get_time() << " seconds\n";
         }
-
+         if (is_key_pressed('L')) 
+         loadImage(img);
+         if (is_key_pressed('G'))
+          grey(img);
+        if (is_key_pressed('R'))
+         red(img);
+        if (is_key_pressed('T'))
+         tint(img);
+        if (is_key_pressed('M'))
+         mirror(img);
         // is_mouse_left_down: true in EVERY frame while the button is held
         if (is_mouse_left_down()) {
             Position pos = get_mouse_pos();

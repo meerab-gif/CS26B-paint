@@ -85,4 +85,99 @@ void circle(Picture& picture,int centreX,int centreY,int radius,int redAmount,in
     }
 }
 
+void loadImage(Picture& picture){
+    ifstream filein("input.bmp",ios::in|ios::binary);  //same as lab 10
+    if(!filein){
+        cout<<"input.bmp could not be opened"<<endl;
+        return;
+    }
+    char header[54];
+    filein.read(header,54);
+    if(filein.gcount()<54||header[0]!='B'||header[1]!='M'||header[28]!=24){
+        cout<<"Not a 24-bit BMP file"<<endl;
+        return;
+    }
+    int width=*((int*)&header[18]);
+    int height=*((int*)&header[22]);
+    int start=*((int*)&header[10]);
+    if(width<1||width>1000||height<1||height>1000){
+        cout<<"Image must be at most 1000 x 1000"<<endl;
+        return;
+    }
+    picture.W=width;
+    picture.H=height;
+    int padding=0;
+    if((width*3)%4!=0){
+        padding=4-((width*3)%4);
+    }
+    filein.ignore(start-54);            // skip anything between header and pixels
+    int row=height-1;                   // file starts with the bottom row
+    while(row>=0){
+        int column=0;
+        while(column<width){
+            char colours[3];            // blue, green, red
+            filein.read(colours,3);
+            setPixel(picture,column,row,(unsigned char)colours[2],(unsigned char)colours[1],(unsigned char)colours[0]);
+            column+=1;
+        }
+        filein.ignore(padding);
+        row-=1;
+    }
+}
+void grey(Picture& picture){
+    int row=0;
+    while(row<picture.H){
+        int column=0;
+        while(column<picture.W){
+            int average=(picture.pic[row][column][0]+picture.pic[row][column][1]+picture.pic[row][column][2])/3;
+            setPixel(picture,column,row,average,average,average);
+            column+=1;
+        }
+        row+=1;
+    }
+}
 
+void red(Picture& picture){
+    int row=0;
+    while(row<picture.H){
+        int column=0;
+        while(column<picture.W){
+            setPixel(picture,column,row,picture.pic[row][column][0],0,0);
+            column+=1;
+        }
+        row+=1;
+    }
+}
+void tint(Picture& picture){
+    int row=0;
+    while(row<picture.H){
+        int column=0;
+        while(column<picture.W){
+            int value=picture.pic[row][column][0]+80;   // 0 is red here
+            if(value>255){
+                value=255;
+            }
+            picture.pic[row][column][0]=value;
+            column+=1;
+        }
+        row+=1;
+    }
+}
+void mirror(Picture& picture){
+    int row=0;
+    while(row<picture.H){
+        int column=0;
+        while(column<picture.W/2){
+            int other=picture.W-1-column;
+            int colour=0;
+            while(colour<3){
+                int saved=picture.pic[row][column][colour];
+                picture.pic[row][column][colour]=picture.pic[row][other][colour];
+                picture.pic[row][other][colour]=saved;
+                colour+=1;
+            }
+            column+=1;
+        }
+        row+=1;
+    }
+}
