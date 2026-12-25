@@ -23,6 +23,11 @@ int main() {
         y++;
     }
 
+    line(img,10,10,390,60,255,255,255);
+    rectangle(img,30,80,150,180,255,0,0);
+    triangle(img,220,80,180,180,280,180,0,255,0);
+    circle(img,330,200,50,0,0,0);
+    
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
 
     while (display(img, 60)) {
