@@ -19,4 +19,6 @@ void frame(Picture& picture,int gap,int thickness,int redAmount,int greenAmount,
 void crop(Picture& picture,int x1,int y1,int x2,int y2);
 void arc(Picture& picture,int centreX,int centreY,int radius,int quarter,int redAmount,int greenAmount,int blueAmount);
 void shape(Picture& picture,int centreX,int centreY,int size,int redAmount,int greenAmount,int blueAmount);
+void stretch(Picture& picture);
+void scale(Picture& picture);
 #endif

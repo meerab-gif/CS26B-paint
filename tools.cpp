@@ -251,3 +251,44 @@ void shape(Picture& picture,int centreX,int centreY,int size,int redAmount,int g
     line(picture,centreX,centreY+size,centreX-size,centreY,redAmount,greenAmount,blueAmount);
     line(picture,centreX-size,centreY,centreX,centreY-size,redAmount,greenAmount,blueAmount);
 }
+
+void stretch(Picture& picture){             // double the width
+    if(picture.W*2>1000){
+        return;
+    }
+    int row=0;
+    while(row<picture.H){
+        int column=picture.W*2-1;           // right to left, so nothing is lost
+        while(column>=0){
+            int colour=0;
+            while(colour<3){
+                picture.pic[row][column][colour]=picture.pic[row][column/2][colour];
+                colour+=1;
+            }
+            column-=1;
+        }
+        row+=1;
+    }
+    picture.W=picture.W*2;
+}
+
+void scale(Picture& picture){               // half the size
+    if(picture.W/2<100||picture.H/2<100){
+        return;
+    }
+    int row=0;
+    while(row<picture.H/2){
+        int column=0;
+        while(column<picture.W/2){          // keep every second pixel
+            int colour=0;
+            while(colour<3){
+                picture.pic[row][column][colour]=picture.pic[row*2][column*2][colour];
+                colour+=1;
+            }
+            column+=1;
+        }
+        row+=1;
+    }
+    picture.W=picture.W/2;
+    picture.H=picture.H/2;
+}

@@ -42,6 +42,7 @@ int main() {
             cout << "Clicked at " << pos.x << ", " << pos.y
                 << " after " << get_time() << " seconds\n";
         }
+
          if (is_key_pressed('L')) 
          loadImage(img);
          if (is_key_pressed('G'))
@@ -62,6 +63,10 @@ int main() {
         arc(img,200,150,60,1,255,255,255);
         if (is_key_pressed('S')) 
         shape(img,200,150,40,0,0,0);
+        if (is_key_pressed('E'))
+         stretch(img);
+        if (is_key_pressed('Z'))
+         scale(img);
         // is_mouse_left_down: true in EVERY frame while the button is held
         if (is_mouse_left_down()) {
             Position pos = get_mouse_pos();
