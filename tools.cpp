@@ -181,3 +181,47 @@ void mirror(Picture& picture){
         row+=1;
     }
 }
+void border(Picture& picture,int thickness,int redAmount,int greenAmount,int blueAmount){
+    int row=0;
+    while(row<picture.H){
+        int column=0;
+        while(column<picture.W){        // colour only pixels near an edge
+            if(row<thickness||row>=picture.H-thickness||column<thickness||column>=picture.W-thickness){
+                setPixel(picture,column,row,redAmount,greenAmount,blueAmount);
+            }
+            column+=1;
+        }
+        row+=1;
+    }
+}
+
+void frame(Picture& picture,int gap,int thickness,int redAmount,int greenAmount,int blueAmount){
+    int i=gap;                          // rectangles inside each other
+    while(i<gap+thickness){
+        rectangle(picture,i,i,picture.W-1-i,picture.H-1-i,redAmount,greenAmount,blueAmount);
+        i+=1;
+    }
+}
+
+void crop(Picture& picture,int x1,int y1,int x2,int y2){
+    int width=x2-x1+1;
+    int height=y2-y1+1;
+    if(x1<0||y1<0||x2>=picture.W||y2>=picture.H||width<100||height<100){
+        return;
+    }
+    int row=0;
+    while(row<height){
+        int column=0;
+        while(column<width){            // move the kept part to the top-left
+            int colour=0;
+            while(colour<3){
+                picture.pic[row][column][colour]=picture.pic[row+y1][column+x1][colour];
+                colour+=1;
+            }
+            column+=1;
+        }
+        row+=1;
+    }
+    picture.W=width;
+    picture.H=height;
+}

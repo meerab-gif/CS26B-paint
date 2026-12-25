@@ -52,6 +52,12 @@ int main() {
          tint(img);
         if (is_key_pressed('M'))
          mirror(img);
+        if (is_key_pressed('B')) 
+        border(img,10,0,0,0);
+        if (is_key_pressed('F')) 
+        frame(img,20,5,255,255,255);
+        if (is_key_pressed('C'))
+         crop(img,50,50,img.W-51,img.H-51);
         // is_mouse_left_down: true in EVERY frame while the button is held
         if (is_mouse_left_down()) {
             Position pos = get_mouse_pos();

@@ -14,4 +14,7 @@ void red(Picture& picture);
 void tint(Picture& picture);
 void mirror(Picture& picture);
 void loadImage(Picture& picture);
+void border(Picture& picture,int thickness,int redAmount,int greenAmount,int blueAmount);
+void frame(Picture& picture,int gap,int thickness,int redAmount,int greenAmount,int blueAmount);
+void crop(Picture& picture,int x1,int y1,int x2,int y2);
 #endif
