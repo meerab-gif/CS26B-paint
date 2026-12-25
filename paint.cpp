@@ -58,6 +58,10 @@ int main() {
         frame(img,20,5,255,255,255);
         if (is_key_pressed('C'))
          crop(img,50,50,img.W-51,img.H-51);
+        if (is_key_pressed('A')) 
+        arc(img,200,150,60,1,255,255,255);
+        if (is_key_pressed('S')) 
+        shape(img,200,150,40,0,0,0);
         // is_mouse_left_down: true in EVERY frame while the button is held
         if (is_mouse_left_down()) {
             Position pos = get_mouse_pos();

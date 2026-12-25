@@ -225,3 +225,29 @@ void crop(Picture& picture,int x1,int y1,int x2,int y2){
     picture.W=width;
     picture.H=height;
 }
+
+// quarter: 1 = top right, 2 = top left, 3 = bottom left, 4 = bottom right
+void arc(Picture& picture,int centreX,int centreY,int radius,int quarter,int redAmount,int greenAmount,int blueAmount){
+    int dy=-radius;       // arc is just quarter of a circle
+    while(dy<=radius){
+        int dx=-radius;
+        while(dx<=radius){
+            int distance=dx*dx+dy*dy;
+            bool onCircle=distance>=radius*radius-radius && distance<=radius*radius+radius;
+            bool wanted=(quarter==1 && dx>=0 && dy<=0) || (quarter==2 && dx<=0 && dy<=0)
+                      || (quarter==3 && dx<=0 && dy>=0) || (quarter==4 && dx>=0 && dy>=0);
+            if(onCircle && wanted){
+                setPixel(picture,centreX+dx,centreY+dy,redAmount,greenAmount,blueAmount);
+            }
+            dx+=1;
+        }
+        dy+=1;
+    }
+}
+
+void shape(Picture& picture,int centreX,int centreY,int size,int redAmount,int greenAmount,int blueAmount){ //diamond
+    line(picture,centreX,centreY-size,centreX+size,centreY,redAmount,greenAmount,blueAmount);
+    line(picture,centreX+size,centreY,centreX,centreY+size,redAmount,greenAmount,blueAmount);
+    line(picture,centreX,centreY+size,centreX-size,centreY,redAmount,greenAmount,blueAmount);
+    line(picture,centreX-size,centreY,centreX,centreY-size,redAmount,greenAmount,blueAmount);
+}
