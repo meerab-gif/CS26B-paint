@@ -292,3 +292,20 @@ void scale(Picture& picture){               // half the size
     picture.W=picture.W/2;
     picture.H=picture.H/2;
 }
+
+
+bool read_number(int& number){
+    int digit=0;
+    while(digit<=9){
+        if(is_key_pressed('0'+digit) && number<1000){
+            number=number*10+digit;         // add the digit on the right
+            cout<<"Number: "<<number<<endl;
+        }
+        digit+=1;
+    }
+    if(is_key_pressed(259)){                // Backspace removes the last digit
+        number=number/10;
+        cout<<"Number: "<<number<<endl;
+    }
+    return is_key_pressed(257);             // Enter
+}

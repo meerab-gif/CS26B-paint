@@ -30,6 +30,8 @@ int main() {
 
     cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
 
+    int number = 0;
+
     while (display(img, 60)) {
         // is_key_pressed: true only ONCE per key press
         if (is_key_pressed('Q')) {
@@ -42,7 +44,10 @@ int main() {
             cout << "Clicked at " << pos.x << ", " << pos.y
                 << " after " << get_time() << " seconds\n";
         }
-
+        if (read_number(number)) {
+            border(img, number, 0, 0, 0);   // typed number is border thickness
+            number = 0;
+        }
          if (is_key_pressed('L')) 
          loadImage(img);
          if (is_key_pressed('G'))

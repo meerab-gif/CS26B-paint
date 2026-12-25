@@ -21,4 +21,5 @@ void arc(Picture& picture,int centreX,int centreY,int radius,int quarter,int red
 void shape(Picture& picture,int centreX,int centreY,int size,int redAmount,int greenAmount,int blueAmount);
 void stretch(Picture& picture);
 void scale(Picture& picture);
+bool read_number(int& number);
 #endif
