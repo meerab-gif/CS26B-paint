@@ -23,74 +23,99 @@ int main() {
         y++;
     }
 
-    line(img,10,10,390,60,255,255,255);
-    rectangle(img,30,80,150,180,255,0,0);
-    triangle(img,220,80,180,180,280,180,0,255,0);
-    circle(img,330,200,50,0,0,0);
-
-    cout << "Hold left mouse: paint | Click: print position | Q: quit\n";
+    cout << "Line: I | Rectangle: O | Triangle: P | Circle: V | Arc: A | Diamond: S" << endl;
+    cout << "Load: L | Grey: G | Red: R | Tint: T | Mirror: M | Border: B | Frame: F" << endl;
+    cout << "Crop: C | Stretch: E | Scale: Z | Text: Tab | Number + Enter: border | Quit: Q" << endl;
 
     int number = 0;
-
+    bool typing = false;
+    int textX = 0;
+    int textY = 0;
     while (display(img, 60)) {
-        // is_key_pressed: true only ONCE per key press
-        if (is_key_pressed('Q')) {
-            close_display();   // display() returns false next time, so the loop ends
-        }
-
-        // is_mouse_left_pressed: true only in the one frame the button goes down
-        if (is_mouse_left_pressed()) {
+        if (is_key_pressed(258)) {          // Tab: typing on or off
+            typing = !typing;
             Position pos = get_mouse_pos();
-            cout << "Clicked at " << pos.x << ", " << pos.y
-                << " after " << get_time() << " seconds\n";
+            textX = pos.x;
+            textY = pos.y;
         }
-        if (read_number(number)) {
-            border(img, number, 0, 0, 0);   // typed number is border thickness
-            number = 0;
-        }
-         if (is_key_pressed('L')) 
-         loadImage(img);
-         if (is_key_pressed('G'))
-          grey(img);
-        if (is_key_pressed('R'))
-         red(img);
-        if (is_key_pressed('T'))
-         tint(img);
-        if (is_key_pressed('M'))
-         mirror(img);
-        if (is_key_pressed('B')) 
-        border(img,10,0,0,0);
-        if (is_key_pressed('F')) 
-        frame(img,20,5,255,255,255);
-        if (is_key_pressed('C'))
-         crop(img,50,50,img.W-51,img.H-51);
-        if (is_key_pressed('A')) 
-        arc(img,200,150,60,1,255,255,255);
-        if (is_key_pressed('S')) 
-        shape(img,200,150,40,0,0,0);
-        if (is_key_pressed('E'))
-         stretch(img);
-        if (is_key_pressed('Z'))
-         scale(img);
-        // is_mouse_left_down: true in EVERY frame while the button is held
-        if (is_mouse_left_down()) {
-            Position pos = get_mouse_pos();
-
-            // 5x5 patch (25 pixels around cursor), clamped to image bounds
-            int dy = -2;
-            while (dy <= 2) {
-                int dx = -2;
-                while (dx <= 2) {
-                    int px = pos.x + dx;
-                    int py = pos.y + dy;
-                    if (px >= 0 && px < img.W && py >= 0 && py < img.H) {
-                        img.pic[py][px][0] = 255;
-                        img.pic[py][px][1] = 255;
-                        img.pic[py][px][2] = 0;
-                    }
-                    dx++;
+        if (typing) {
+            char letter = 'A';
+            while (letter <= 'Z') {
+                if (is_key_pressed(letter)) {
+                    text(img, letter, textX, textY);
+                    textX += 14;
                 }
-                dy++;
+                letter += 1;
+            }
+            if (is_key_pressed(32)) textX += 14;   // space
+        }
+        else {
+            // is_key_pressed: true only ONCE per key press
+            if (is_key_pressed('Q')) {
+                close_display();   // display() returns false next time, so the loop ends
+            }
+
+            // shapes appear where the mouse is
+            Position m = get_mouse_pos();
+            if (is_key_pressed('I')) line(img, m.x, m.y, m.x + 80, m.y, 0, 0, 0);
+            if (is_key_pressed('O')) rectangle(img, m.x, m.y, m.x + 80, m.y + 50, 0, 0, 0);
+            if (is_key_pressed('P')) triangle(img, m.x, m.y, m.x - 40, m.y + 60, m.x + 40, m.y + 60, 0, 0, 0);
+            if (is_key_pressed('V')) circle(img, m.x, m.y, 40, 0, 0, 0);
+
+            // is_mouse_left_pressed: true only in the one frame the button goes down
+            if (is_mouse_left_pressed()) {
+                Position pos = get_mouse_pos();
+                cout << "Clicked at " << pos.x << ", " << pos.y
+                    << " after " << get_time() << " seconds" << endl;
+            }
+            if (read_number(number)) {
+                border(img, number, 0, 0, 0);   // typed number is border thickness
+                number = 0;
+            }
+             if (is_key_pressed('L')) 
+             loadImage(img);
+             if (is_key_pressed('G'))
+              grey(img);
+            if (is_key_pressed('R'))
+             red(img);
+            if (is_key_pressed('T'))
+             tint(img);
+            if (is_key_pressed('M'))
+             mirror(img);
+            if (is_key_pressed('B')) 
+            border(img,10,0,0,0);
+            if (is_key_pressed('F')) 
+            frame(img,20,5,255,255,255);
+            if (is_key_pressed('C'))
+             crop(img,50,50,img.W-51,img.H-51);
+            if (is_key_pressed('A')) 
+            arc(img,get_mouse_pos().x,get_mouse_pos().y,60,1,0,0,0);
+            if (is_key_pressed('S')) 
+            shape(img,get_mouse_pos().x,get_mouse_pos().y,40,0,0,0);
+            if (is_key_pressed('E'))
+             stretch(img);
+            if (is_key_pressed('Z'))
+             scale(img);
+            // is_mouse_left_down: true in EVERY frame while the button is held
+            if (is_mouse_left_down()) {
+                Position pos = get_mouse_pos();
+
+                // 5x5 patch (25 pixels around cursor), clamped to image bounds
+                int dy = -2;
+                while (dy <= 2) {
+                    int dx = -2;
+                    while (dx <= 2) {
+                        int px = pos.x + dx;
+                        int py = pos.y + dy;
+                        if (px >= 0 && px < img.W && py >= 0 && py < img.H) {
+                            img.pic[py][px][0] = 255;
+                            img.pic[py][px][1] = 255;
+                            img.pic[py][px][2] = 0;
+                        }
+                        dx++;
+                    }
+                    dy++;
+                }
             }
         }
     }

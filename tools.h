@@ -22,4 +22,5 @@ void shape(Picture& picture,int centreX,int centreY,int size,int redAmount,int g
 void stretch(Picture& picture);
 void scale(Picture& picture);
 bool read_number(int& number);
+void text(Picture& picture,char c,int x,int y);
 #endif
