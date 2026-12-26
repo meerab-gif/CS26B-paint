@@ -9,38 +9,6 @@
 ---
 
 
-## My Project
-
-**How to use my program:**
-
-- Hold left mouse: brush
-- I: line, O: rectangle, P: triangle, V: circle 
-- A: arc, S: diamond 
-- Tab: start or stop typing (capital letters at the mouse)
-- L: load input.bmp
-- G: grey, R: red only, T: red tint, M: mirror
-- B: border, F: frame, C: crop
-- E: stretch  Z: scale 
-- Type a number and press Enter: border of that thickness
-- Q: quit
-
-**Features that work:**
-
-- Drawing shapes and freehand painting
-- Loading a 24 BMP image
-- Colour effects, mirror, border, frame, crop, stretch and scale
-- Typing text and reading a number
-
-**Extra features (bonus):**
-
-- Freehand brush
-
-**Known problems / things that do not work:**
-
-- No undo or save
-- Shapes and text have fixed sizes and are black
-- Text has only letters A to Z and spaces
-- Stretch, scale and crop have limitations
 ## About
 
 Build your own paint application in C++. The helper files open a window, show your
@@ -152,20 +120,35 @@ will lose these marks.
 
 ---
 
-## My Project (fill this in)
+## My Project
 
 **How to use my program (controls):**
 
-- 
+- Hold left mouse: brush
+- I: line, O: rectangle, P: triangle, V: circle 
+- A: arc, S: diamond
+- Tab: start or stop typing 
+- L: load input.bmp
+- G: grey, R: red only, T: red tint, M: mirror
+- B: border, F: frame, C: crop
+- E: stretch , Z: scale 
+- Type a number and press Enter: border of that thickness
+- Q: quit
 
 **Features that work:**
 
-- 
+- Drawing shapes and freehand painting
+- Loading a 24 BMP image
+- Colour effects, mirror, border, frame, crop, stretch and scale
+- Typing text and reading a number
 
 **Extra features (bonus):**
 
-- 
+- Freehand brush
 
 **Known problems / things that do not work:**
 
-- 
+- No undo or save
+- Shapes and text have fixed sizes and are black
+- Text has only letters A to Z and spaces
+- Stretch, scale and crop do nothing if the result would be too big or too small
